@@ -51,7 +51,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
         rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=14" />
     <!-- Lenis Smooth Scrolling -->
     <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
 
@@ -78,9 +78,11 @@
     <div class="preloader" id="preloader">
         <div class="preloader-content">
             <span class="preloader-leaf">🌿</span>
-            <h2 class="preloader-text">Roothea</h2>
+            <h1 class="preloader-text">Roothea</h1>
+            <div class="preloader-line"></div>
         </div>
     </div>
+
 
     <!-- ANNOUNCEMENT BANNER -->
     <div class="banner" id="top-banner">
@@ -101,13 +103,13 @@
                 <span></span><span></span><span></span>
             </button>
             <ul class="nav-links" id="nav-links">
-                <li><a href="#home" class="roll-link" data-text="Home"><span>Home</span></a></li>
-                <li><a href="#about" class="roll-link" data-text="About"><span>About</span></a></li>
-                <li><a href="#rituals" class="roll-link" data-text="Rituals"><span>Rituals</span></a></li>
-                <li><a href="#ingredients" class="roll-link" data-text="Ingredients"><span>Ingredients</span></a></li>
-                <li><a href="#spa" class="roll-link" data-text="Spa"><span>Spa</span></a></li>
-                <li><a href="#journal" class="roll-link" data-text="Journal"><span>Journal</span></a></li>
-                <li><a href="#contact" class="roll-link" data-text="Contact"><span>Contact</span></a></li>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#rituals">Rituals</a></li>
+                <li><a href="#ingredients">Ingredients</a></li>
+                <li><a href="#spa">Spa</a></li>
+                <li><a href="#journal">Journal</a></li>
+                <li><a href="#contact">Contact</a></li>
                 <li><a href="#booking" class="nav-cta btn magnetic">Book Your Ritual</a></li>
             </ul>
             <button class="theme-toggle magnetic" id="theme-toggle" aria-label="Toggle Lighting Mode">
@@ -117,8 +119,7 @@
         </nav>
     </header>
 
-    <!-- STICKY MOBILE BOOK BUTTON -->
-    <a href="#booking" class="sticky-book-btn magnetic" id="sticky-book" aria-label="Book your ritual">Book Ritual</a>
+
 
     <!-- HERO SECTION -->
     <section class="hero" id="home">
@@ -472,7 +473,7 @@
 
 
     <!-- TESTIMONIALS -->
-    <section class="testimonials">
+    <section class="testimonials" id="testimonials">
         <div class="container">
             <div class="section-label">Kind Words</div>
             <h2 class="section-title">From Our Community</h2>
@@ -853,7 +854,7 @@
         </filter>
     </svg>
 
-    <script src="main.js" defer></script>
+    <script src="main.js?v=11" defer></script>
 </body>
 
 </html>

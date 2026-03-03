@@ -135,23 +135,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// ── 6. Sticky Mobile Book Button visibility + hide on booking (#12 fix) ──
-const stickyBook = document.getElementById('sticky-book');
-const bookingSection = document.getElementById('booking');
-
-if (stickyBook && bookingSection) {
-    const bookingObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            // On mobile: toggle display; on all viewports: fade-hide via class
-            stickyBook.classList.toggle('booking-visible', entry.isIntersecting);
-            if (window.innerWidth <= 768) {
-                stickyBook.style.display = entry.isIntersecting ? 'none' : '';
-            }
-        });
-    }, { threshold: 0.15 });
-    bookingObserver.observe(bookingSection);
-}
-
 // ── 7. Booking Form Handler ──────────────────────────────────
 function handleBooking(e) {
     e.preventDefault();
@@ -219,19 +202,26 @@ document.querySelectorAll('.gallery-item img, .journal-img-wrap img').forEach(im
 // ── 13. Page Preloader ───────────────────────────────────────
 window.addEventListener('load', () => {
     const preloader = document.getElementById('preloader');
-    if (preloader) {
-        setTimeout(() => {
-            preloader.classList.add('hidden');
-            setTimeout(() => preloader.remove(), 800);
-        }, 500); // Minimum display time for effect
-    }
+    if (!preloader) return;
+
+    // Soft fade-out after a graceful delay
+    setTimeout(() => {
+        preloader.classList.add('hidden');
+        // Clean up DOM after transition finishes
+        setTimeout(() => preloader.remove(), 1200);
+    }, 1000);
 });
+
+
 
 // ── 14. Custom Magnetic Cursor ───────────────────────────────
 const cursorDot = document.getElementById('cursor-dot');
 const cursorOutline = document.getElementById('cursor-outline');
 
-if (cursorDot && cursorOutline) {
+// Only initialize if it's a device with a fine pointer (mouse/trackpad)
+const isMouseAvailable = window.matchMedia("(any-pointer: fine)").matches;
+
+if (cursorDot && cursorOutline && isMouseAvailable) {
     let cursorVisible = false;
     let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
     let outlineX = window.innerWidth / 2, outlineY = window.innerHeight / 2;
@@ -455,24 +445,27 @@ if (typeof Swiper !== 'undefined') {
         }
     });
 
-    // ── Testimonials Swiper — mobile only ────────────────────────
+    // ── Testimonials Swiper ──────────────────────────────────────
     const testiSwiper = new Swiper('.testi-swiper', {
         slidesPerView: 1,
-        spaceBetween: 16,
+        spaceBetween: 40,
         grabCursor: true,
-        loop: false,
         centeredSlides: true,
+        loop: true,
+        speed: 800,
+        parallax: true,
+        autoplay: {
+            delay: 5000,
+            disableOnInteraction: true,
+        },
         pagination: {
             el: '.testi-swiper-pagination',
             clickable: true,
         },
-        breakpoints: {
-            769: {
-                // Disable swiper on desktop — CSS grid takes over
-                enabled: false,
-                slidesPerView: 'auto',
-            }
-        }
+        navigation: {
+            nextEl: '.testi-next',
+            prevEl: '.testi-prev',
+        },
     });
 }
 

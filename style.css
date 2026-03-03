@@ -90,11 +90,13 @@ body.theme-evening {
 
 html {
   font-size: 16px;
+  overflow-x: hidden;
+  /* Prevent horizontal scroll bleed on mobile */
 }
 
 /* #19 Fix: Prevent sticky nav from hiding section headings on anchor jump */
 section[id] {
-  scroll-margin-top: calc(var(--nav-h) + 1rem);
+  scroll-margin-top: calc(var(--nav-h) + 2.5rem);
 }
 
 body {
@@ -110,59 +112,57 @@ body {
 body::before {
   content: '';
   position: fixed;
-  inset: -200%;
-  width: 400%;
-  height: 400%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 1000;
   opacity: 0.8;
-  animation: filmGrain 3s steps(10) infinite;
+  animation: filmGrain 1s steps(10) infinite;
 }
 
 @keyframes filmGrain {
-  0% {
+
+  0%,
+  100% {
     transform: translate(0, 0);
   }
 
   10% {
-    transform: translate(-5%, -10%);
+    transform: translate(-0.5%, -0.5%);
   }
 
   20% {
-    transform: translate(-15%, 5%);
+    transform: translate(-1%, 0.5%);
   }
 
   30% {
-    transform: translate(7%, -25%);
+    transform: translate(0.5%, -1%);
   }
 
   40% {
-    transform: translate(-5%, 25%);
+    transform: translate(-0.5%, 1%);
   }
 
   50% {
-    transform: translate(-15%, 10%);
+    transform: translate(-1%, 0.5%);
   }
 
   60% {
-    transform: translate(15%, 0%);
+    transform: translate(1%, 0%);
   }
 
   70% {
-    transform: translate(0%, 15%);
+    transform: translate(0%, 1%);
   }
 
   80% {
-    transform: translate(3%, 35%);
+    transform: translate(0.5%, 1.5%);
   }
 
   90% {
-    transform: translate(-10%, 10%);
-  }
-
-  100% {
-    transform: translate(0, 0);
+    transform: translate(-1%, 0.5%);
   }
 }
 
@@ -445,7 +445,7 @@ button {
 .nav-header {
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 120;
   background: var(--col-nav-bg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -585,38 +585,7 @@ body:not(.theme-evening) .icon-sun {
   transform: rotate(-45deg) translate(5px, -5px);
 }
 
-/* Sticky Mobile Book Button */
-.sticky-book-btn {
-  display: none;
-  position: fixed;
-  bottom: 1.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 90;
-  background: var(--col-primary);
-  color: var(--col-white);
-  padding: 0.9rem 2.4rem;
-  border-radius: var(--r-xl);
-  font-size: 0.95rem;
-  font-weight: 500;
-  box-shadow: 0 8px 32px rgba(92, 107, 64, 0.4);
-  letter-spacing: 0.03em;
-  transition: all var(--trans-slow), opacity 0.4s ease;
-  opacity: 1;
-}
 
-/* #12 Fix: Hide sticky btn when booking section is visible */
-.sticky-book-btn.booking-visible {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateX(-50%) translateY(10px);
-}
-
-.sticky-book-btn:hover {
-  background: var(--col-primary-d);
-  transform: translateX(-50%) translateY(-3px);
-  box-shadow: 0 12px 40px rgba(92, 107, 64, 0.5);
-}
 
 /* ── 8. Hero Section ── */
 .hero {
@@ -1321,18 +1290,63 @@ body.theme-evening .scroll-line::after {
 .testimonials {
   padding: var(--space-xl) 0;
   background: var(--col-bg);
-}
-
-/* Swiper wrapper for testimonials (mobile carousel, desktop grid) */
-.testi-swiper {
-  width: 100%;
+  /* Small overflow visible wrapper so card hover shadows aren't clipped */
   overflow: visible;
 }
 
-.testi-grid {
+.testimonials-inner {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--space-md);
+  grid-template-columns: 350px 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.testi-header {
+  display: flex;
+  flex-direction: column;
+}
+
+.testi-header .section-title {
+  margin-bottom: 2rem;
+}
+
+.testi-nav {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.testi-nav-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--col-accent-alpha);
+  background: var(--col-white);
+  color: var(--col-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--trans-slow);
+}
+
+.testi-nav-btn:hover {
+  background: var(--col-primary);
+  color: var(--col-white);
+  border-color: var(--col-primary);
+  transform: translateY(-2px);
+}
+
+/* Swiper wrapper for testimonials */
+.testi-swiper {
+  width: 100%;
+  overflow: hidden;
+  padding: 1.5rem 0;
+}
+
+.testi-grid {
+  display: flex;
+  align-items: stretch;
 }
 
 .testi-card {
@@ -1340,7 +1354,7 @@ body.theme-evening .scroll-line::after {
   padding: 2.25rem;
   border-radius: var(--r-lg);
   border: 1px solid rgba(155, 107, 74, 0.1);
-  transition: all var(--trans-slow);
+  transition: transform var(--trans-slow), box-shadow var(--trans-slow);
   position: relative;
   height: auto;
   box-sizing: border-box;
@@ -1360,7 +1374,11 @@ body.theme-evening .scroll-line::after {
 
 .testi-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 20px 50px var(--col-shadow);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+body.theme-evening .testi-card:hover {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
 }
 
 .testi-stars {
@@ -1402,12 +1420,12 @@ body.theme-evening .scroll-line::after {
   box-shadow: 0 2px 8px rgba(155, 107, 74, 0.3);
 }
 
-/* Testimonials mobile pagination — toggled visible via media query */
+/* Testimonials pagination */
 .testi-swiper-pagination {
-  display: none;
+  display: flex;
   justify-content: center;
-  gap: 6px;
-  margin-top: 1.5rem;
+  gap: 8px;
+  margin-top: 2rem;
 }
 
 .testi-swiper-pagination .swiper-pagination-bullet {
@@ -1865,6 +1883,8 @@ body.theme-evening .scroll-line::after {
 
 .newsletter-form input {
   flex: 1;
+  min-width: 0;
+  /* Important for flex shrinkability on small screens */
   background: rgba(253, 250, 246, 0.08);
   border: 1px solid rgba(253, 250, 246, 0.12);
   border-radius: var(--r-xl);
@@ -2024,63 +2044,88 @@ body.theme-evening .scroll-line::after {
     top: var(--nav-h);
     left: 0;
     right: 0;
-    background: rgba(247, 243, 238, 0.97);
+    background: var(--col-nav-bg);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     flex-direction: column;
     align-items: stretch;
-    padding: 1rem;
-    gap: 0.25rem;
+    padding: 1rem 0;
+    gap: 0;
     border-bottom: 1px solid rgba(155, 107, 74, 0.15);
     box-shadow: 0 8px 24px var(--col-shadow);
   }
 
   .nav-links.open {
     display: flex;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .nav-links li {
+    border-bottom: 1px solid rgba(155, 107, 74, 0.08);
+  }
+
+  .nav-links li:last-child {
+    border-bottom: none;
+    padding: 1rem var(--space-md);
   }
 
   .nav-links li a {
-    padding: 0.75rem 1rem;
+    padding: 0.9rem var(--space-md);
     font-size: 1rem;
-    border-radius: var(--r-sm);
+    border-radius: 0;
     display: block;
+    color: var(--col-text);
   }
 
   .nav-cta {
     text-align: center;
     background: var(--col-primary) !important;
-    margin-top: 0.5rem;
+    margin: 0.5rem auto 0;
+    width: fit-content;
+    display: flex !important;
+    justify-content: center;
+    border-radius: var(--r-xl) !important;
   }
 
-  /* Sticky book btn */
+  /* Sticky book btn — display as small FAB on mobile */
   .sticky-book-btn {
     display: flex;
-    align-items: center;
   }
 
+  /* Prevent overlapping sticky button when menu is open */
+  body:has(.nav-links.open) .sticky-book-btn {
+    display: none !important;
+  }
+
+  /* Safely position scroll-top above the sticky FAB */
   .scroll-top {
-    bottom: 6.5rem;
-    /* Raised to not overlap with sticky book */
-    right: 1rem;
-    width: 38px;
-    height: 38px;
+    bottom: 5.5rem;
+    right: 1.5rem;
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
   }
 
   /* Hero */
   .hero-content {
     margin-left: 0;
-    padding: 3rem var(--space-sm) 6rem;
+    padding: 2rem var(--space-sm) 5rem;
     max-width: 100%;
   }
 
   .hero-title {
     font-size: clamp(2.2rem, 8vw, 3.2rem);
+    word-break: break-word;
+    /* Prevent screen overflow */
   }
 
   .hero-btns {
     flex-direction: column;
+    gap: 1rem;
   }
 
   .hero-btns .btn {
+    width: 100%;
     justify-content: center;
   }
 
@@ -2134,27 +2179,35 @@ body.theme-evening .scroll-line::after {
     grid-template-columns: 1fr;
   }
 
-  /* Testimonials — switch to Swiper carousel on mobile */
-  .testi-swiper {
+  /* Testimonials */
+  .testimonials {
     overflow: hidden;
-    /* Swiper needs hidden for touch */
+    /* Prevent loop clones from leaking document width on mobile */
   }
 
-  .testi-grid {
-    display: flex;
-    /* Swiper requires flex wrapper */
-    flex-wrap: nowrap;
+  .testimonials-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
 
-  .testi-grid .swiper-slide.testi-card {
-    min-width: 85vw;
-    max-width: 85vw;
-    flex-shrink: 0;
+  .testi-header {
+    text-align: center;
+    align-items: center;
+  }
+
+  .testi-nav {
+    display: none;
+    /* Hide nav buttons on small screens */
   }
 
   .testi-swiper-pagination {
-    display: flex;
-    /* Show dots on mobile */
+    justify-content: center;
+  }
+
+  .testi-grid .swiper-slide.testi-card {
+    min-width: 100%;
+    max-width: 100%;
+    flex-shrink: 0;
   }
 
 
@@ -2210,6 +2263,16 @@ body.theme-evening .scroll-line::after {
     padding: 1.25rem;
   }
 
+  .testi-card {
+    padding: 1.5rem;
+  }
+
+  .testi-card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+  }
+
   .ritual-card {
     padding: 1.5rem;
   }
@@ -2222,7 +2285,15 @@ body.theme-evening .scroll-line::after {
   }
 
   .container {
-    padding: 0 var(--space-sm);
+    padding: 0 1.25rem;
+    /* Expanded from standard small space for safety bounds */
+  }
+
+  h2,
+  h3,
+  h4 {
+    word-break: break-word;
+    overflow-wrap: break-word;
   }
 
   .hero-scroll-hint {
@@ -2264,16 +2335,17 @@ body.theme-evening .scroll-line::after {
 
 /* ── 22. Visual Enhancements (Cursor, Preloader, Lightbox, etc) ── */
 
-/* Preloader — #9 Fix: premium radial bloom entrance */
+/* Preloader — Subtle & Elegant Fade Reveal */
 .preloader {
   position: fixed;
   inset: 0;
-  background: var(--col-bg);
-  z-index: 9999;
+  z-index: 10000;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 1s ease, visibility 1s ease;
+  background-color: var(--col-bg);
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s;
+  overflow: hidden;
 }
 
 .preloader.hidden {
@@ -2287,126 +2359,132 @@ body.theme-evening .scroll-line::after {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1.25rem;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.preloader.hidden .preloader-content {
+  opacity: 0;
+  transform: translateY(-8px);
 }
 
 .preloader-leaf {
-  font-size: 3.5rem;
-  display: block;
-  animation: leafBloom 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  transform-origin: center bottom;
+  font-size: 2.8rem;
+  opacity: 0.9;
+  animation: leafFloat 2.4s ease-in-out infinite;
 }
 
 .preloader-text {
   font-family: var(--font-serif);
-  font-size: 2.2rem;
+  font-size: 1.4rem;
   font-weight: 300;
-  color: var(--col-primary);
-  letter-spacing: 0.25em;
-  animation: textReveal 1.4s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  letter-spacing: 0.35em;
   text-transform: uppercase;
+  color: var(--col-primary-d);
+  line-height: 1;
+  margin: 0;
 }
 
-/* Thin loading bar beneath brand name */
-.preloader-content::after {
-  content: '';
-  display: block;
-  width: 0;
+.preloader-line {
+  width: 80px;
   height: 1px;
-  background: var(--col-accent);
-  animation: loadBar 1.8s 0.2s ease forwards;
-  border-radius: 2px;
+  background: var(--col-accent-l);
+  opacity: 0.3;
+  transform-origin: center;
+  transform: scaleX(0);
+  animation: barReveal 2s 0.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
 }
 
-@keyframes leafBloom {
-  0% {
-    transform: scale(0.3) rotate(-20deg);
-    opacity: 0;
-  }
+@keyframes leafFloat {
 
-  60% {
-    transform: scale(1.15) rotate(5deg);
-    opacity: 1;
-  }
-
+  0%,
   100% {
-    transform: scale(1) rotate(0deg);
-    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+
+  50% {
+    transform: translateY(-3px) rotate(5deg);
   }
 }
 
-@keyframes textReveal {
-  0% {
-    opacity: 0;
-    letter-spacing: 0.5em;
-    transform: translateY(10px);
+@keyframes barReveal {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes revealUp {
+  from {
+    transform: translateY(110%);
   }
 
-  100% {
-    opacity: 1;
-    letter-spacing: 0.25em;
+  to {
     transform: translateY(0);
   }
 }
 
-@keyframes loadBar {
-  0% {
-    width: 0;
-  }
-
-  100% {
-    width: 80px;
-  }
-}
 
 
-/* Custom Cursor */
-body.has-custom-cursor,
-body.has-custom-cursor a,
-body.has-custom-cursor button,
-body.has-custom-cursor input,
-body.has-custom-cursor select,
-body.has-custom-cursor textarea,
-body.has-custom-cursor .gallery-item {
-  cursor: none !important;
-}
-
+/* Hide cursor elements by default or on touch devices */
 .cursor-dot,
 .cursor-outline {
-  position: fixed;
-  top: 0;
-  left: 0;
-  border-radius: 50%;
-  z-index: 10000;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  display: none;
 }
 
-body.has-custom-cursor .cursor-dot,
-body.has-custom-cursor .cursor-outline {
-  opacity: 1;
+/* Custom Cursor - Only for devices with a fine pointer (mouse/trackpad) */
+@media (any-pointer: fine) {
+
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor input,
+  body.has-custom-cursor select,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor .grammar-item,
+  body.has-custom-cursor .gallery-item {
+    cursor: none !important;
+  }
+
+  .cursor-dot,
+  .cursor-outline {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    z-index: 10000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  body.has-custom-cursor .cursor-dot,
+  body.has-custom-cursor .cursor-outline {
+    opacity: 1;
+  }
+
+  .cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--col-primary);
+  }
+
+  .cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(92, 107, 64, 0.5);
+    transition: opacity 0.3s ease, width 0.2s, height 0.2s, background-color 0.2s;
+  }
+
+  .cursor-outline.hover {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(92, 107, 64, 0.1);
+    border-color: transparent;
+  }
 }
 
-.cursor-dot {
-  width: 8px;
-  height: 8px;
-  background-color: var(--col-primary);
-}
 
-.cursor-outline {
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgba(92, 107, 64, 0.5);
-  transition: opacity 0.3s ease, width 0.2s, height 0.2s, background-color 0.2s;
-}
-
-.cursor-outline.hover {
-  width: 60px;
-  height: 60px;
-  background-color: rgba(92, 107, 64, 0.1);
-  border-color: transparent;
-}
 
 /* Staggered Text Reveal */
 .text-line {
@@ -2502,10 +2580,20 @@ body.has-custom-cursor .cursor-outline {
   position: absolute;
   top: 2rem;
   right: 2rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: white;
-  font-size: 2rem;
+  font-size: 1.5rem;
   cursor: none;
-  transition: transform 0.3s ease;
+  z-index: 200;
+  transition: all 0.3s ease;
 }
 
 .lightbox-close:hover {
@@ -2528,39 +2616,6 @@ body.has-custom-cursor .cursor-outline {
   box-shadow: 0 15px 35px var(--col-shadow);
   z-index: 10;
   transition: transform 0.1s linear, box-shadow 0.2s ease;
-}
-
-/* Rolling Text on Hover (Menu/Nav) */
-.roll-link {
-  position: relative;
-  display: inline-block;
-  overflow: hidden;
-  text-decoration: none;
-}
-
-.roll-link span {
-  display: block;
-  transition: transform 0.4s cubic-bezier(0.25, 1, 0.25, 1);
-}
-
-.roll-link::after {
-  content: attr(data-text);
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  text-align: center;
-  color: var(--col-primary);
-  transform: translateY(0);
-  transition: transform 0.4s cubic-bezier(0.25, 1, 0.25, 1);
-}
-
-.nav-links a.roll-link:hover span {
-  transform: translateY(-100%);
-}
-
-.nav-links a.roll-link:hover::after {
-  transform: translateY(-100%);
 }
 
 /* CSS Parallax Container Defaults */
